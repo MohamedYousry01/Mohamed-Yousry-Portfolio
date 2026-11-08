@@ -112,3 +112,25 @@ Renewed standards-correction browser audit: all 33 page / viewport combinations 
 Expertise-card consistency update: removed the Quality management full-width feature override. It now uses the same card width, background, padding, icon placement, and tag divider as its siblings, while retaining its compliance link and category order. Browser inspection confirmed identical widths and automatic grid placement across the five cards. Production build and all 288 internal-link checks passed. Local changes only.
 
 Timeline ordering update: shared Home/Experience timeline now sorts by start year, newest first: 2022–Present, 2021, 2017–2022, 2017. Equal 2017 start years retain their existing relative order. Dates remain year-only. Both built pages checked; build and 288 link checks passed. Local only.
+
+## Resume and portfolio refresh — 8 November 2026
+
+- Replaced `public/resume.pdf` with the supplied `D:\Resumes\Mohamed Yousry Resume.pdf`. Source, public copy, and built PDF have matching SHA-256 hashes. Download name remains `Mohamed Yousry Resume.pdf`; the supplied PDF itself was not edited.
+- Updated profile, current-role responsibilities, skills, and six case studies with resume-supported TARA, RTOS synchronization, MCAL/HAL and middleware architecture, ARM Cortex-M4, CAN protections, AES-CMAC secure boot, build/key-management tooling, OTA flows, JTAG protection, ISO 14971, and functional/SIL/HIL/security verification.
+- Added the stated device experience (ICU and blower-based ventilators, CPAP, syringe pump), Giza role location, Alexandria home location, and relocation availability.
+- Added shared tools, courses, and languages sections to About and Experience. CompTIA Security+ is explicitly in progress. Education remains year-only and ordered by start year.
+- Control case study now includes the resume-reported approximate rise-time change from 1,000 ms to 80 ms. Its notice distinguishes that report from the independent PID/IIR simulation, with no internal test conditions or reports presented.
+- Retained the five-area order, existing supplied motor/blower/valve content, and independent conceptual diagrams.
+- Astro/TypeScript: 37 files, zero errors, warnings, or hints. Production build and all 288 internal link/asset/anchor checks passed. Source-content checks confirmed courses, in-progress status, download filename, metric context, and PDF hashes. Renewed axe-core/overflow audit passed all 33 page/viewport combinations. New sections visually reviewed in the local browser.
+- Changes made directly in the D: repository. No commit, push, or deployment performed.
+
+## Homepage architecture integration — 8 November 2026
+
+- Replaced the homepage CPU illustration with `HeroArchitecture.tsx`, using only Live system and Secure boot flow selectors. I2C remains a peripheral on the diagram with SCL/SDA traffic.
+- CAN explicitly communicates with other controllers and carries alarms and live readings, with separate inbound and outbound paths. ADC feedback flows into the CPU; PWM output independently drives BLDC motors, blowers, and valves.
+- The HSM/SHE sequence shows protected key storage, a data request, a hardware-backed cryptographic operation, and a protected result. Key slots stay stationary within the HSM boundary. The artwork identifies the hardware-security capabilities as a conceptual NXP example.
+- Added pause/play and manual next-step controls. Animation pauses offscreen or when the document is hidden. Reduced-motion preferences disable automatic motion while preserving manual inspection.
+- Added 14 browser interaction checks covering flow modes, CAN/ADC/PWM semantics, HSM request/result stages, stationary keys, pause/play, narrow layout, and simulated reduced-motion behavior. All 14 passed. The reduced-motion test uses an iframe matchMedia override, not an operating-system setting change.
+- Corrected UTF-8 label corruption discovered during visual review and updated the Firmware explorer CAN description consistently.
+- Astro/TypeScript checks passed across 38 files with zero errors, warnings, or hints. Production build, 288 internal-link checks, and all 33 axe-core/overflow page-viewport checks passed. Desktop visual review confirmed final labels and independent feedback/output nodes. Fixed the step indicator role identified by accessibility testing.
+- Changes remain local in the D: repository, including the previous resume refresh. No commit, push, or deployment performed.

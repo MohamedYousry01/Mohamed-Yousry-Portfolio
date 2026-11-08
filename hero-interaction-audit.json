@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "checks": 14,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Only Live system and Secure boot modes",
+      "passed": true
+    },
+    {
+      "name": "CAN describes controllers, alarms, and live readings",
+      "passed": true
+    },
+    {
+      "name": "ADC feedback and PWM output are separate",
+      "passed": true
+    },
+    {
+      "name": "Data enters HSM in request stage",
+      "passed": true
+    },
+    {
+      "name": "Hardware operation highlights protected key slots",
+      "passed": true
+    },
+    {
+      "name": "Protected result returns to caller",
+      "passed": true
+    },
+    {
+      "name": "Key slots remain stationary inside HSM",
+      "passed": true
+    },
+    {
+      "name": "Manual stepping pauses automatic sequence",
+      "passed": true
+    },
+    {
+      "name": "Pause freezes moving packets",
+      "passed": true
+    },
+    {
+      "name": "Play advances sequence",
+      "passed": true
+    },
+    {
+      "name": "Secure boot authenticates before execution",
+      "passed": true
+    },
+    {
+      "name": "Narrow layout adapts without page overflow",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion disables animation",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion retains manual inspection",
+      "passed": true
+    }
+  ]
+}

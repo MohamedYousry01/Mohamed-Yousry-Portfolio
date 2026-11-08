@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Homepage architecture interaction audit</title><style>body{font:14px system-ui;padding:20px}iframe{width:1280px;height:1000px;border:1px solid #aaa}pre{white-space:pre-wrap}</style></head><body><h1>Homepage architecture audit</h1><button id="run">Run checks</button><pre id="results">Ready.</pre><iframe title="Portfolio under test"></iframe><script>
+const frame=document.querySelector('iframe'),out=document.querySelector('#results');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(condition){const start=Date.now();while(!condition()){if(Date.now()-start>10000)throw Error('State change timed out');await wait(40)}}
+document.querySelector('#run').onclick=async()=>{const results=[];const record=(name,passed)=>{results.push({name,passed});if(!passed)throw Error(name)};try{
+ await new Promise(resolve=>{frame.onload=resolve;frame.src='/'});let doc=frame.contentDocument,root=doc.querySelector('.hero-architecture');root.scrollIntoView();
+ await until(()=>root.classList.contains('hero-playing'));const next=()=>root.querySelector('[aria-label="Next architecture step"]');
+ record('Only Live system and Secure boot modes',JSON.stringify([...root.querySelectorAll('.hero-flow-modes button')].map(b=>b.textContent))===JSON.stringify(['Live system','Secure boot']));
+ record('CAN describes controllers, alarms, and live readings',root.textContent.includes('Other controllers')&&root.textContent.includes('Alarms')&&root.textContent.includes('Live readings')&&!root.textContent.includes('Control messages'));
+ record('ADC feedback and PWM output are separate',root.querySelectorAll('[data-flow=adc-feedback]').length===1&&root.querySelectorAll('[data-flow=pwm-output]').length===1&&root.textContent.includes('ADC feedback')&&root.textContent.includes('PWM output'));
+ next().click();await until(()=>root.querySelector('[data-security-phase="1"]'));
+ record('Data enters HSM in request stage',!!root.querySelector('[data-flow=data-to-hsm] .hero-packet'));
+ const keys=[...root.querySelectorAll('[data-key-slot]')].map(el=>({x:el.getAttribute('x'),y:el.getAttribute('y')}));
+ next().click();await until(()=>root.querySelector('.hero-hsm-operating'));record('Hardware operation highlights protected key slots',root.querySelectorAll('.hero-hsm-operating [data-key-slot]').length===3);
+ next().click();await until(()=>root.querySelector('[data-security-phase="3"]'));
+ record('Protected result returns to caller',!!root.querySelector('[data-flow=protected-result] .hero-packet'));
+ record('Key slots remain stationary inside HSM',JSON.stringify(keys)===JSON.stringify([...root.querySelectorAll('.hero-hsm [data-key-slot]')].map(el=>({x:el.getAttribute('x'),y:el.getAttribute('y')}))));
+ const paused=root.querySelector('.hero-security-status').textContent;await wait(2700);
+ record('Manual stepping pauses automatic sequence',paused===root.querySelector('.hero-security-status').textContent&&root.classList.contains('hero-motion-paused'));
+ record('Pause freezes moving packets',frame.contentWindow.getComputedStyle(root.querySelector('.hero-packet')).animationPlayState==='paused');
+ root.querySelector('[aria-label="Play architecture animation"]').click();await until(()=>root.querySelector('.hero-security-status').textContent!==paused);record('Play advances sequence',true);
+ root.querySelector('.hero-flow-modes button:last-child').click();await until(()=>root.querySelector('.hero-security-status').textContent.includes('Read application image'));
+ for(let phase=1;phase<4;phase++){next().click();await until(()=>root.querySelector(`[data-security-phase="${phase}"]`));}
+ record('Secure boot authenticates before execution',root.querySelector('.hero-security-status').textContent.includes('Application execution enabled')&&!root.querySelector('[data-flow=pwm-output] .hero-packet'));
+ frame.style.width='390px';await until(()=>root.querySelector('svg').viewBox.baseVal.width<500);record('Narrow layout adapts without page overflow',doc.documentElement.scrollWidth<=frame.contentWindow.innerWidth);
+ const markup=await(await fetch('/')).text();const patch='<scr'+'ipt>const match=window.matchMedia.bind(window);window.matchMedia=q=>q.includes("prefers-reduced-motion")?{matches:true,media:q,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}:match(q);</scr'+'ipt>';
+ await new Promise(resolve=>{frame.onload=resolve;frame.srcdoc=markup.replace('<head>','<head>'+patch)});doc=frame.contentDocument;root=doc.querySelector('.hero-architecture');root.scrollIntoView();
+ await until(()=>doc.querySelector('.hero-architecture-controls button:last-child')?.disabled);root=doc.querySelector('.hero-architecture');
+ record('Reduced motion disables animation',root.classList.contains('hero-motion-paused'));
+ root.querySelector('[aria-label="Next architecture step"]').click();await until(()=>root.querySelector('[data-security-phase="1"]'));record('Reduced motion retains manual inspection',root.textContent.includes('Data submitted to HSM'));
+ out.textContent=JSON.stringify({status:'complete',checks:results.length,failed:results.filter(r=>!r.passed).length,results},null,2);
+}catch(error){out.textContent=JSON.stringify({status:'error',error:String(error),results},null,2)}};
+</script></body></html>

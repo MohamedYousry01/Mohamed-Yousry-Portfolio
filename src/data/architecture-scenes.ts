@@ -6,7 +6,7 @@ export const architectureScenes: ArchitectureScene[] = [
     { label: 'Read inputs', description: 'ADC and serial interfaces deliver sensor measurements. The highlighted trace shows data entering the microcontroller.', status: 'Acquiring measurements' },
     { label: 'Run control logic', description: 'Scheduled firmware filters measurements and evaluates control logic against a reference. The waveform is illustrative, not clinical data.', status: 'Processing feedback' },
     { label: 'Update actuators', description: 'PWM and actuator interfaces drive a BLDC motor, blower, or valves. The motion illustrates actuation rather than production timing.', status: 'Applying control output' },
-    { label: 'Monitor & report', description: 'Monitoring checks signals and alarm conditions while the communication interface reports state. Another acquisition starts the next cycle.', status: 'Monitoring system state' },
+    { label: 'Monitor & report', description: 'Monitoring checks signals and alarm conditions. CAN communicates with other controllers and sends alarms and live readings. Another acquisition starts the next cycle.', status: 'Monitoring system state' },
   ] },
   { id: 'security', title: 'Cryptographic requests and protected keys', description: 'Trace a request through application firmware, cryptographic services, and a hardware protection boundary. Key material stays inside its conceptual protection boundary.', tags: ['HSM / SHE', 'AES-128 · AES-CMAC', 'SHA-256', 'ECC P-256 · ECDH · ECDSA'], steps: [
     { label: 'Request a service', description: 'Application firmware submits data and a requested operation through a defined service interface.', status: 'Service request received' },

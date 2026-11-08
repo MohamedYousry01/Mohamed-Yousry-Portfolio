@@ -72,7 +72,7 @@ test('keyboard skip link, native mobile menu, routing and reduced motion',async 
   await page.goto('/');
   await page.locator('.explorer').scrollIntoViewIfNeeded();
   await expect(page.getByRole('button',{name:'Pause diagram motion'})).toBeDisabled();
-  const animation=await page.locator('.hero-art .signal').first().evaluate(el=>getComputedStyle(el).animationName);
+  const animation=await page.locator('.hero-architecture .hero-trace-current').first().evaluate(el=>getComputedStyle(el).animationName);
   expect(animation).toBe('none');
 });
 

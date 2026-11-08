@@ -1,0 +1,10 @@
+---
+import { courses, tools, languages } from '../data/profile';
+---
+<section class="section container resume-details" aria-labelledby="resume-tools-title">
+  <div class="section-heading"><div><span class="eyebrow">ENGINEERING TOOLKIT</span><h2 id="resume-tools-title">Tools &amp; development environment</h2></div></div>
+  <div class="resume-detail-grid">{tools.map(group => <article><h3>{group.title}</h3><ul>{group.items.map(item => <li>{item}</li>)}</ul></article>)}</div>
+  <div class="section-heading resume-learning-heading"><div><span class="eyebrow">PROFESSIONAL DEVELOPMENT</span><h2>Courses &amp; continued learning</h2></div></div>
+  <div class="resume-detail-grid">{courses.map(course => <article><h3>{course.title}</h3><p>{course.detail}</p></article>)}</div>
+  <p class="resume-languages"><strong>Languages:</strong> {languages.join(' · ')}</p>
+</section>

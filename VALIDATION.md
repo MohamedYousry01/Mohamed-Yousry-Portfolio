@@ -134,3 +134,13 @@ Timeline ordering update: shared Home/Experience timeline now sorts by start yea
 - Corrected UTF-8 label corruption discovered during visual review and updated the Firmware explorer CAN description consistently.
 - Astro/TypeScript checks passed across 38 files with zero errors, warnings, or hints. Production build, 288 internal-link checks, and all 33 axe-core/overflow page-viewport checks passed. Desktop visual review confirmed final labels and independent feedback/output nodes. Fixed the step indicator role identified by accessibility testing.
 - Changes remain local in the D: repository, including the previous resume refresh. No commit, push, or deployment performed.
+
+Portrait sizing update — 8 November 2026: increased the circle to 100 px on desktop and 88 px at mobile widths up to 540 px. The portfolio PNG is SHA-256 identical to the originally supplied PersonalPic.png, so the full-resolution asset remains intact. Production build and 288 link checks passed.
+
+Portrait size trial: desktop circle increased to 200 x 200 px; mobile remains 88 x 88 px. Original 649 x 770 asset retained. Browser confirmed 200 x 200 rendering with no horizontal page overflow. Build and all 288 link checks passed. Local only.
+
+Portrait size refinement: desktop circle is now 150 x 150 px, mobile remains 88 x 88 px, and the original image asset is retained. Production build and 288 link checks passed. Local only.
+
+Portrait/name balance refinement — 8 November 2026: large screens use a 144 px circle with a 34 px name and 13 px role; intermediate widths (541–1100 px) use a 120 px circle, 28 px name, and 12 px role. Mobile up to 540 px restores the preferred 72 px circle and previous 22 px name / 10 px role. Original image retained. Browser measurements confirmed 144/34 at 1440 px, 120/28 at 768 px, and 72/22 at 390 px; all three homepage accessibility/overflow checks passed. Production build and 288 link checks passed. Local only.
+
+LinkedIn icon correction: replaced the malformed stroked mark with a filled LinkedIn brand glyph in the shared Icon component. This updates Contact and homepage instances consistently. Build and all 288 internal link checks passed. Local only.

@@ -17,12 +17,12 @@ export const href = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, ''
 const skillItems: Record<EngineeringArea, string[]> = {
   "firmware": [
     "C / Embedded C · Bare-metal",
-    "NXP Power Architecture / STM32 · ARM Cortex-M4",
+    "NXP Power Architecture / ARM Cortex-M4",
     "MCAL / HAL · Middleware · Device drivers",
     "CAN · SPI · UART · I2C",
     "RTOS · Tasks · Queues · Semaphores · Mutexes",
     "Timers · Interrupt synchronization · State machines",
-    "PID · PI · ADRC · Cascade control",
+    "PID · PI · ADRC",
     "BLDC motor, blower & valve control",
     "Sensor calibration · Digital filtering · Anti-windup",
     "S32 Design Studio · NXP SDK · STM32Cube"
@@ -72,7 +72,7 @@ const expertiseItems: Record<EngineeringArea, {icon: string; description: string
   "firmware": {
     "icon": "cpu",
     "description": "C / Embedded C and RTOS firmware for ventilators, CPAP systems, and syringe pumps, with sensor, motor, blower, and valve integration.",
-    "tags": "NXP Power Architecture · STM32 · PID / ADRC"
+    "tags": "NXP Power Architecture · ARM Cortex-M4 · PID / ADRC"
   },
   "security": {
     "icon": "shield",

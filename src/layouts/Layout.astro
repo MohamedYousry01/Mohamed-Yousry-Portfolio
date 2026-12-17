@@ -4,10 +4,10 @@ import { ClientRouter } from 'astro:transitions';
 import { profile, href } from '../data/profile';
 import Icon from '../components/Icon.astro';
 import CloudflareAnalytics from '../components/CloudflareAnalytics.astro';
-interface Props { title?: string; description?: string }
-const { title = 'Embedded Software & Cybersecurity Engineer', description = profile.description } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; canonicalPath?: string }
+const { title = 'Embedded Software & Cybersecurity Engineer', description = profile.description, noindex = false, canonicalPath = Astro.url.pathname } = Astro.props;
 const pageTitle = `${title} | ${profile.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
+const canonical = new URL(canonicalPath, Astro.site || Astro.url.origin);
 const current = Astro.url.pathname;
 const nav = [['Projects', 'projects/'], ['About', 'about/'], ['Experience', 'experience/']];
 ---
@@ -20,6 +20,7 @@ const nav = [['Projects', 'projects/'], ['About', 'about/'], ['Experience', 'exp
     <meta name="theme-color" content="#ffffff"/>
     <title>{pageTitle}</title>
     <meta name="description" content={description}/>
+    {noindex && <meta name="robots" content="noindex, follow"/>}
     <link rel="canonical" href={canonical}/>
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')}/>
     <meta property="og:type" content="website"/>

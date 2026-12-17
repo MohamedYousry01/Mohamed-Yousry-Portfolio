@@ -144,3 +144,10 @@ Portrait size refinement: desktop circle is now 150 x 150 px, mobile remains 88 
 Portrait/name balance refinement — 8 November 2026: large screens use a 144 px circle with a 34 px name and 13 px role; intermediate widths (541–1100 px) use a 120 px circle, 28 px name, and 12 px role. Mobile up to 540 px restores the preferred 72 px circle and previous 22 px name / 10 px role. Original image retained. Browser measurements confirmed 144/34 at 1440 px, 120/28 at 768 px, and 72/22 at 390 px; all three homepage accessibility/overflow checks passed. Production build and 288 link checks passed. Local only.
 
 LinkedIn icon correction: replaced the malformed stroked mark with a filled LinkedIn brand glyph in the shared Icon component. This updates Contact and homepage instances consistently. Build and all 288 internal link checks passed. Local only.
+
+## Resume attribution route — 2026-11-18
+
+- Added `/R/` using the shared homepage component; no redirect or incoming frontend links.
+- Verified `noindex, follow`, homepage canonical, sitemap exclusion, existing production analytics loader, and identical main content in generated HTML.
+- Astro check: 40 files, zero errors/warnings/hints. Production build and 320 internal link/asset/anchor checks passed for both root and `/Mohamed-Yousry-Portfolio/` base paths.
+- Live Cloudflare counting still needs confirmation after the user manually pushes and deployment completes; localhost intentionally does not send analytics.

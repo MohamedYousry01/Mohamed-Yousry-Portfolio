@@ -132,3 +132,9 @@ The portfolio uses only supplied employment / education dates and areas of profe
 
 See `VALIDATION.md` for the results collected for this delivery.
 
+
+## Resume visit attribution
+
+Use `https://mohamedyousry01.github.io/Mohamed-Yousry-Portfolio/R/` only in the resume after deployment. This route renders the shared homepage directly, includes the existing production Cloudflare beacon, and does not redirect. It has no navigation links pointing to it, is excluded from the sitemap, and uses `noindex, follow` with the regular homepage as its canonical URL. It remains a public URL.
+
+In Cloudflare Web Analytics, choose the date range and filter Path to `/Mohamed-Yousry-Portfolio/R/`, then read Visits. Referrers may still show Direct; attribution comes from the dedicated path. Repeat visits, forwarded links, automated requests, and blocked analytics mean this is a count of recorded resume-link visits, not distinct people. Localhost analytics are deliberately disabled. Confirm a real visit in the dashboard after manually pushing and deploying; do not use query parameters for this because Cloudflare Web Analytics does not record them.

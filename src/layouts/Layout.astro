@@ -9,6 +9,16 @@ const { title = 'Embedded Software & Cybersecurity Engineer', description = prof
 const pageTitle = `${title} | ${profile.name}`;
 const canonical = new URL(canonicalPath, Astro.site || Astro.url.origin);
 const current = Astro.url.pathname;
+const homeUrl = new URL(href(), canonical.origin).href;
+const person = {
+  '@type': 'Person', '@id': homeUrl + '#person', name: profile.name, jobTitle: profile.title,
+  url: homeUrl, sameAs: [profile.linkedin, profile.github],
+  homeLocation: { '@type': 'Place', name: profile.location },
+  knowsAbout: ['Embedded C', 'Medical device firmware', 'Hardware-backed secure boot', 'Embedded cybersecurity']
+};
+const structuredData = current === href('about/')
+  ? { '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical.href, mainEntity: person }
+  : current === href() ? { '@context': 'https://schema.org', ...person } : null;
 const nav = [['Projects', 'projects/'], ['About', 'about/'], ['Experience', 'experience/']];
 ---
 <!doctype html>
@@ -31,15 +41,16 @@ const nav = [['Projects', 'projects/'], ['About', 'about/'], ['Experience', 'exp
     <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="Mohamed Yousry — Embedded Software & Cybersecurity Engineer"/>
     <meta name="twitter:card" content="summary_large_image"/>
+    {structuredData && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)}/>}
     <ClientRouter/>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={href()} aria-label="Mohamed Yousry, home"><span class="brand-mark">MY<span>.</span></span><span class="brand-name">Mohamed Yousry<span>EMBEDDED SYSTEMS ENGINEER</span></span></a>
+        <a class="brand" href={href()} aria-label="Mohamed Yousry, home"><span class="brand-mark">MY<span>.</span></span><span class="brand-name">Mohamed Yousry<span>{profile.title}</span></span></a>
         <nav class="desktop-nav" aria-label="Primary navigation">{nav.map(([name,path])=><a href={href(path)} aria-current={current===href(path)?'page':undefined}>{name}</a>)}<a class="nav-contact" href={href('contact/')} aria-current={current===href('contact/')?'page':undefined}>Contact <Icon name="arrow" size={16}/></a></nav>
-        <details class="mobile-nav"><summary aria-label="Open navigation"><span>Menu</span><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">{nav.map(([name,path])=><a href={href(path)}>{name}</a>)}<a href={href('contact/')}>Contact</a></nav></details>
+        <details class="mobile-nav"><summary aria-label="Navigation menu"><span>Menu</span><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">{nav.map(([name,path])=><a href={href(path)}>{name}</a>)}<a href={href('contact/')}>Contact</a></nav></details>
       </div>
     </header>
     <main id="main" tabindex="-1"><slot/></main>

@@ -8,19 +8,19 @@ export const profile = {
   whatsapp: 'https://wa.me/201121670202',
   phone: '+20 112 167 0202',
   location: 'Alexandria, Egypt',
-  availability: 'Open to relocation',
+  availability: 'Open to international relocation',
   resume: 'resume.pdf', // Original user-supplied resume; replace this file to update it.
   resumeDownloadName: 'Mohamed Yousry Resume.pdf',
-  description: 'Embedded software and cybersecurity engineer with 4+ years developing C / Embedded C for medical devices: firmware and real-time control, threat analysis and security, hardware-backed secure boot, quality-management processes, and verification.',
+  description: 'I have 4+ years of experience developing safety-critical medical device firmware in Embedded C. I build low-level drivers and bootloaders, integrate hardware-backed secure boot and secure updates, and trace security requirements through implementation and verification.',
 };
 export const href = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
 const skillItems: Record<EngineeringArea, string[]> = {
   "firmware": [
     "C / Embedded C · Bare-metal",
-    "NXP Power Architecture / ARM Cortex-M4",
+    "NXP MPC5748G (Power Architecture) / STM32F446RE (ARM Cortex-M4)",
     "MCAL / HAL · Middleware · Device drivers",
+    "RTOS (training)",
     "CAN · SPI · UART · I2C",
-    "RTOS · Tasks · Queues · Semaphores · Mutexes",
     "Timers · Interrupt synchronization · State machines",
     "PID · PI · ADRC",
     "BLDC motor, blower & valve control",
@@ -33,7 +33,7 @@ const skillItems: Record<EngineeringArea, string[]> = {
     "CAN authentication · Freshness · Replay protection",
     "Key management & provisioning",
     "AES-128 CBC · AES-CMAC",
-    "SHA-256",
+    "SHA-256 · Concat KDF",
     "ECC P-256 · ECDH · ECDSA",
     "Cryptographic RNG · wolfCrypt",
     "JTAG password protection · Secure debug"
@@ -53,9 +53,9 @@ const skillItems: Record<EngineeringArea, string[]> = {
     "SOPs · Document control",
     "Configuration & change control",
     "Lifecycle documentation",
-    "IEC 62304 Class C · IEC 81001-5-1:2022",
+    "IEC 62304 Class C · IEC 81001-5-1",
     "ISO 13485 · ISO 14971 · IEC 60601",
-    "Secure SDLC · Cybersecurity risk management · FDA guidance"
+    "Secure SDLC · Cybersecurity risk management"
   ],
   "verification": [
     "VectorCAST · CANoe · Unity",
@@ -71,7 +71,7 @@ export const skills = engineeringAreas.map(area => ({ title: area.label, items: 
 const expertiseItems: Record<EngineeringArea, {icon: string; description: string; tags: string; link?: string}> = {
   "firmware": {
     "icon": "cpu",
-    "description": "C / Embedded C and RTOS firmware for ventilators, CPAP systems, and syringe pumps, with sensor, motor, blower, and valve integration.",
+    "description": "Bare-metal Embedded C firmware for ventilators, CPAP systems, and syringe pumps, with sensor, motor, blower, and valve integration.",
     "tags": "NXP Power Architecture · ARM Cortex-M4 · PID / ADRC"
   },
   "security": {
